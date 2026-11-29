@@ -43,7 +43,7 @@ The screen turns off after two minutes without input; any key turns it back on.
 ## Requirements
 
 - Samsung Galaxy Watch 4: SM-R870 on firmware `R870XXS2JZG3` or SM-R860 on `R860XXS2JZG3`, with an unlocked bootloader.
-- Root on the watch (Magisk) to dump the stock recovery, patch the policy and write the image the first time. One way to get root: [gw4-wireless-root](https://github.com/jmcjm/gw4-wireless-root).
+- Root on the watch (Magisk) to dump the stock recovery, patch the policy and write the image the first time. One way to get root: [galaxy-watch-wireless-root](https://github.com/NoszonyLab/galaxy-watch-wireless-root).
 - A Linux computer with `adb`, `lz4`, `unzip` and the Android NDK (r27 used here).
 - The Magisk APK, for its x86_64 `magiskboot`.
 
