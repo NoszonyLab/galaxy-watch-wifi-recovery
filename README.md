@@ -8,16 +8,7 @@ The point is recovery without opening the watch. The USB pads of the Galaxy Watc
 
 ## Status
 
-Verified on an SM-R870, firmware `R870XXS2JZG3`, recovery kernel `5.15.180`:
-
-- The recovery boots, connects to the home network and starts `adbd` as root (`uid=0`, context `u:r:su:s0`) on port 5555.
-- The router registers the DHCP host name, so `adb connect gw4-recovery.lan:5555` works.
-- A new recovery image was written with `dd` from inside this recovery over Wi-Fi, and its read-back hash matched.
-- Wireless Download still starts and accepts a client (reported by the owner; a full NetOdin flash with this recovery has not been tested).
-
-- The fallback access point starts when the home network is not configured, and a phone connected to it with the password from the screen.
-
-Details are in `docs/STATUS.md`.
+Works on the SM-R870 with firmware `R870XXS2JZG3`. See `docs/STATUS.md`.
 
 ## How it works
 
@@ -93,8 +84,8 @@ Not in the repository: images (they contain Samsung binaries) and `tools/`. A bu
 
 ## Limitations
 
-- Only tested on `R870XXS2JZG3`. Another firmware needs its own stock recovery and a freshly patched policy.
-- SM-R860 (40 mm): an image for `R860XXS2JZG3` builds from the same sources without changes, from the `recovery.img.lz4` of the `R860XXS2JZG3` AP, with the policy patched by `magiskpolicy` on any rooted watch. It has not been flashed or booted yet. `gw4ui` takes the screen size from the framebuffer, so the 396x396 panel needs no change.
+- Another firmware needs its own stock recovery and a freshly patched policy.
+- SM-R860 (40 mm): builds from the `R860XXS2JZG3` recovery without changes, not flashed yet.
 - If the recovery partition is broken, Wireless Download is gone too, because it lives in the same partition. Keep the stock recovery image and write a new image only from a system that boots, or check it from inside a working recovery before rebooting.
 - SELinux stays `Enforcing`: the kernel does not allow `setenforce 0`, so the domains involved are made permissive in the policy instead.
 - A full stock reflash through NetOdin restores the stock recovery.
