@@ -17,7 +17,7 @@ Verified on an SM-R870, firmware `R870XXS2JZG3`, recovery kernel `5.15.180`:
 
 - The fallback access point starts when the home network is not configured, and a phone connected to it with the password from the screen.
 
-Details and hashes are in `docs/STATUS.md`.
+Details are in `docs/STATUS.md`.
 
 ## How it works
 
