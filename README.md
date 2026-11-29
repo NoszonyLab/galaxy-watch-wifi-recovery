@@ -1,14 +1,10 @@
-# Galaxy Watch 4 (SM-R870): recovery with root ADB over Wi-Fi
+# Galaxy Watch 4 (SM-R870, SM-R860): recovery with root ADB over Wi-Fi
 
-A modified stock recovery for the Samsung Galaxy Watch 4 (SM-R870) that brings up Wi-Fi on its own and exposes a root ADB shell on TCP port 5555. It replaces the Samsung recovery screen with a small status screen that shows the connection state, the address and the signal level, with a button menu.
+A modified stock recovery for the Samsung Galaxy Watch 4 (SM-R870 and SM-R860) that brings up Wi-Fi on its own and exposes a root ADB shell on TCP port 5555. It replaces the Samsung recovery screen with a small status screen that shows the connection state, the address and the signal level, with a button menu.
 
 The point is recovery without opening the watch. The USB pads of the Galaxy Watch 4 are on the main board, and NetOdin (Wireless Download) rejects images that fail Samsung's signature check (SVB). With this recovery any partition can be written with `dd` over Wi-Fi, including the recovery partition itself, while Wireless Download keeps working for stock firmware.
 
 ![Status screen: GW4 RECOVERY, Wi-Fi connected, ADB ready on 10.10.10.153:5555, menu with Reboot system, Samsung recovery and Power off](docs/img/status-screen.jpg)
-
-## Status
-
-Works on the SM-R870 with firmware `R870XXS2JZG3`. See `docs/STATUS.md`.
 
 ## How it works
 
@@ -46,7 +42,7 @@ The screen turns off after two minutes without input; any key turns it back on.
 
 ## Requirements
 
-- Samsung Galaxy Watch 4 (SM-R870) on firmware `R870XXS2JZG3`, with an unlocked bootloader.
+- Samsung Galaxy Watch 4: SM-R870 on firmware `R870XXS2JZG3` or SM-R860 on `R860XXS2JZG3`, with an unlocked bootloader.
 - Root on the watch (Magisk) to dump the stock recovery, patch the policy and write the image the first time. One way to get root: [gw4-wireless-root](https://github.com/jmcjm/gw4-wireless-root).
 - A Linux computer with `adb`, `lz4`, `unzip` and the Android NDK (r27 used here).
 - The Magisk APK, for its x86_64 `magiskboot`.
@@ -78,14 +74,13 @@ adb -s gw4-recovery.lan:5555 shell
 | `ui/font.h`, `ui/mkfont.py` | 16×32 bitmap font generated from the `latarcyrheb-sun32` console font |
 | `sepolicy/` | Policy rules and the script that applies them with `magiskpolicy` on the watch |
 | `build.sh` | Builds the image from a stock recovery image |
-| `docs/` | Building and flashing, verified state, lessons learned |
+| `docs/` | Building and flashing, hardware, lessons learned |
 
 Not in the repository: images (they contain Samsung binaries) and `tools/`. A built image holds no secrets: the Wi-Fi password and the access point identity live on the watch's `cache` partition.
 
 ## Limitations
 
 - Another firmware needs its own stock recovery and a freshly patched policy.
-- SM-R860 (40 mm): builds from the `R860XXS2JZG3` recovery without changes, not flashed yet.
 - If the recovery partition is broken, Wireless Download is gone too, because it lives in the same partition. Keep the stock recovery image and write a new image only from a system that boots, or check it from inside a working recovery before rebooting.
 - SELinux stays `Enforcing`: the kernel does not allow `setenforce 0`, so the domains involved are made permissive in the policy instead.
 - A full stock reflash through NetOdin restores the stock recovery.

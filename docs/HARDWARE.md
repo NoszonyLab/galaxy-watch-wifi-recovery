@@ -1,17 +1,4 @@
-# Status
-
-Watch: SM-R870, firmware `R870XXS2JZG3`, bootloader unlocked.
-
-| Item | State |
-|---|---|
-| Boot, status screen | works |
-| Home network, DHCP host name | works |
-| Root ADB on TCP 5555 | works |
-| Fallback access point | works |
-| Writing the recovery partition from this recovery | works |
-| Wireless Download | starts and accepts a client; no full NetOdin flash tried |
-| Menu actions | not checked one by one |
-| SM-R860 | builds, not flashed |
+# Hardware (SM-R870)
 
 ## Recovery partition
 

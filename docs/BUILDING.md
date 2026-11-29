@@ -23,7 +23,7 @@ sha256sum recovery-stock.img
 
 Without root, take it from the firmware instead: `tar -xOf AP_..._WATCH_OS16.tar.md5 recovery.img.lz4 | lz4 -d > recovery-stock.img` gives the recovery image of that firmware. Only use the AP of the firmware the watch runs.
 
-Keep this file. It is the only way back to the stock recovery, and with it to an untouched Wireless Download, without a full firmware flash. For `R870XXS2JZG3` the expected hash is in `docs/STATUS.md`.
+Keep this file. It is the only way back to the stock recovery, and with it to an untouched Wireless Download, without a full firmware flash. For `R870XXS2JZG3` the expected hash is in `docs/HARDWARE.md`.
 
 ## 3. Policy
 
