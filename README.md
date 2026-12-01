@@ -4,7 +4,7 @@ A modified stock recovery for the Samsung Galaxy Watch 4 (SM-R870 and SM-R860) t
 
 The point is recovery without opening the watch. The USB pads of the Galaxy Watch 4 are on the main board, and NetOdin (Wireless Download) rejects images that fail Samsung's signature check (SVB). With this recovery any partition can be written with `dd` over Wi-Fi, including the recovery partition itself, while Wireless Download keeps working for stock firmware.
 
-![Status screen: GW4 RECOVERY, Wi-Fi connected, ADB ready on 10.10.10.153:5555, menu with Reboot system, Samsung recovery and Power off](docs/img/status-screen.jpg)
+![Status screen: GW4 RECOVERY, Wi-Fi connected, ADB ready with its address, menu with Reboot system, Samsung recovery and Power off](docs/img/status-screen.jpg)
 
 ## How it works
 
